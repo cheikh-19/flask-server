@@ -1,0 +1,158 @@
+---
+swagger: "2.0"
+info:
+  description: "API for a library project used in SLO course."
+  version: "v0.0.2"
+  title: "Library API Spec"
+schemes:
+- "http"
+- "https"
+consumes:
+- "application/json"
+produces:
+- "application/json"
+paths:
+  /v1/book:
+    get:
+      tags:
+      - "Book"
+      operationId: "list_books"
+      parameters: []
+      responses:
+        "200":
+          description: "List of all books."
+          schema:
+            $ref: "#/definitions/ListBooksResponse"
+      x-swagger-router-controller: "swagger_server.controllers.book_controller"
+    post:
+      tags:
+      - "Book"
+      operationId: "create_book"
+      parameters:
+      - in: "body"
+        name: "book"
+        required: true
+        schema:
+          $ref: "#/definitions/CreateBookRequest"
+      responses:
+        "200":
+          description: "Book created successfully."
+          schema:
+            $ref: "#/definitions/CreateBookResponse"
+        "403":
+          description: "Another book with same ID exists"
+          schema:
+            $ref: "#/definitions/CreateBookResponse"
+      x-swagger-router-controller: "swagger_server.controllers.book_controller"
+  /v1/book/{bookID}:
+    get:
+      tags:
+      - "Book"
+      operationId: "get_book_by_id"
+      parameters:
+      - name: "bookID"
+        in: "path"
+        required: true
+        type: "string"
+      responses:
+        "200":
+          description: "Book details returned."
+          schema:
+            $ref: "#/definitions/Book"
+        "404":
+          description: "Book not found"
+      x-swagger-router-controller: "swagger_server.controllers.book_controller"
+    put:
+      tags:
+      - "Book"
+      operationId: "update_book"
+      parameters:
+      - name: "bookID"
+        in: "path"
+        required: true
+        type: "string"
+      - in: "body"
+        name: "book"
+        required: true
+        schema:
+          $ref: "#/definitions/CreateBookRequest"
+      responses:
+        "200":
+          description: "Book updated successfully."
+          schema:
+            $ref: "#/definitions/Book"
+        "404":
+          description: "Book not found"
+      x-swagger-router-controller: "swagger_server.controllers.book_controller"
+    delete:
+      tags:
+      - "Book"
+      operationId: "delete_book"
+      parameters:
+      - name: "bookID"
+        in: "path"
+        required: true
+        type: "string"
+      responses:
+        "200":
+          description: "Book deleted successfully."
+          schema:
+            $ref: "#/definitions/DeleteBookResponse"
+      x-swagger-router-controller: "swagger_server.controllers.book_controller"
+definitions:
+  CreateBookRequest:
+    type: "object"
+    properties:
+      bookID:
+        type: "string"
+      bookTitle:
+        type: "string"
+      bookAuthor:
+        type: "string"
+      bookDescription:
+        type: "string"
+    example:
+      bookDescription: "bookDescription"
+      bookAuthor: "bookAuthor"
+      bookID: "bookID"
+      bookTitle: "bookTitle"
+  CreateBookResponse:
+    type: "object"
+    properties:
+      status:
+        type: "string"
+      message:
+        type: "string"
+    example:
+      message: "message"
+      status: "status"
+  ListBooksResponse:
+    type: "array"
+    items:
+      $ref: "#/definitions/Book"
+  Book:
+    type: "object"
+    properties:
+      bookID:
+        type: "string"
+      bookTitle:
+        type: "string"
+      bookAuthor:
+        type: "string"
+      bookDescription:
+        type: "string"
+    example:
+      bookDescription: "bookDescription"
+      bookAuthor: "bookAuthor"
+      bookID: "bookID"
+      bookTitle: "bookTitle"
+  DeleteBookResponse:
+    type: "object"
+    properties:
+      status:
+        type: "string"
+      message:
+        type: "string"
+    example:
+      message: "message"
+      status: "status"
